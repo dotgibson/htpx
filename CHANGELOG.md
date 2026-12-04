@@ -20,6 +20,8 @@ GitHub Release; `sync-fanout.yml` then opens the Offense sync PR.
 
 ## [Unreleased]
 
+## [v3.4.0] - 2026-12-04
+
 ### Added
 
 - **The corpus is verified against ATT&CK v20.1, and stays current on its own.**
