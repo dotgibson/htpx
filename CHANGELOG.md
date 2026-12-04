@@ -20,6 +20,15 @@ GitHub Release; `sync-fanout.yml` then opens the Offense sync PR.
 
 ## [Unreleased]
 
+### Changed
+
+- **`claude-routines.yml` is a short caller of dotfiles-core's reusable workflow.** It
+  schedules `/corpus-review`, `/release-readiness` and `/release-notes` as before, but
+  each job now calls `claude-routines-call.yml@v7`, which owns the runner, the pinned
+  Claude Code version and the checkout. Each run's `--allowedTools` now comes from the
+  routine's own `allowed-tools:` frontmatter instead of a copy in the workflow. The Claude
+  Code pin now follows Core's instead of a hand-kept copy here.
+
 ## [v3.4.0] - 2026-12-04
 
 ### Added
