@@ -89,9 +89,11 @@ jobs:
         run: |
           set -uo pipefail
           # Exit 1 means "findings for a human" — still open the PR; the body lists them.
+          # The runner's default shell is `bash -e`, and `set -uo` does not turn -e off, so a
+          # bare call would kill the step on exit 1. Capture the status through an OR-list.
+          rc=0
           python3 scripts/attack-check.py --version "$WANT" --since "$HAVE" \
-            --fix --bump --report "$RUNNER_TEMP/report.md"
-          rc=$?
+            --fix --bump --report "$RUNNER_TEMP/report.md" || rc=$?
           [ "$rc" -le 1 ] || exit "$rc"
           echo "judgment=$rc" >> "$GITHUB_OUTPUT"
           python3 scripts/attack-check.py --check-readme || exit 1
@@ -108,7 +110,7 @@ jobs:
           owner: ${{ github.repository_owner }}
           repositories: htpx
 
-      - name: Open (or refresh) the PR
+      - name: Open the PR
         if: steps.cmp.outputs.new == 'true'
         env:
           GH_TOKEN: ${{ steps.app.outputs.token || github.token }}
@@ -126,11 +128,20 @@ jobs:
         run: |
           set -euo pipefail
           branch="chore/attack-v${WANT}"
+          # One branch per release. If it already exists, an earlier run proposed this
+          # release and a human may have pushed fixes onto it (the "needs a human" items):
+          # leave it alone rather than overwrite their work. Delete the branch to re-propose.
+          if gh api "repos/${GITHUB_REPOSITORY}/branches/${branch}" --silent 2>/dev/null; then
+            echo "- ⏭️ \`${branch}\` already exists; leaving it and its PR untouched" >> "$GITHUB_STEP_SUMMARY"
+            exit 0
+          fi
           git checkout -B "$branch"
           git add attack.lock README.md entries
           git commit -m "chore(attack): verify corpus tags against ATT&CK v${WANT}" \
             -m "Automated by attack-release.yml: v${HAVE} -> v${WANT}. See the PR body for the report."
-          git push --force-with-lease "https://github.com/${GITHUB_REPOSITORY}.git" "HEAD:${branch}"
+          # Plain push: the branch is new, so a race with another writer fails here instead
+          # of overwriting anything.
+          git push "https://github.com/${GITHUB_REPOSITORY}.git" "HEAD:refs/heads/${branch}"
 
           body="$RUNNER_TEMP/body.md"
           {
@@ -151,15 +162,8 @@ jobs:
             printf '\nOpened by `attack-release.yml`. It never merges.\n'
           } > "$body"
 
-          url="$(gh api "repos/${GITHUB_REPOSITORY}/pulls?head=${GITHUB_REPOSITORY_OWNER}:${branch}&state=open" --jq '.[0].html_url // empty')"
-          if [ -n "$url" ]; then
-            n="${url##*/}"
-            gh api -X PATCH "repos/${GITHUB_REPOSITORY}/pulls/${n}" -F "body=@${body}" >/dev/null
-            echo "- 🔁 refreshed $url" >> "$GITHUB_STEP_SUMMARY"
-          else
-            base="$(gh api "repos/${GITHUB_REPOSITORY}" --jq .default_branch)"
-            url="$(gh api -X POST "repos/${GITHUB_REPOSITORY}/pulls" \
-              -f title="chore(attack): move corpus tags to ATT&CK v${WANT}" \
-              -f head="$branch" -f base="$base" -F "body=@${body}" --jq .html_url)"
-            echo "- 🚀 opened $url" >> "$GITHUB_STEP_SUMMARY"
-          fi
+          base="$(gh api "repos/${GITHUB_REPOSITORY}" --jq .default_branch)"
+          url="$(gh api -X POST "repos/${GITHUB_REPOSITORY}/pulls" \
+            -f title="chore(attack): move corpus tags to ATT&CK v${WANT}" \
+            -f head="$branch" -f base="$base" -F "body=@${body}" --jq .html_url)"
+          echo "- 🚀 opened $url" >> "$GITHUB_STEP_SUMMARY"
