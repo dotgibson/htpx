@@ -20,6 +20,17 @@ GitHub Release; `sync-fanout.yml` then opens the Offense sync PR.
 
 ## [Unreleased]
 
+### Added
+
+- **AdaptixC2 C2 pairs — `adaptix-smb-beacon` and `adaptix-http-beacon`.** Two red
+  entries for the AdaptixC2 framework, each paired to its detection. `adaptix-smb-beacon`
+  (T1090.001) is egress-less internal C2 over an SMB named pipe, paired to
+  `smb-beacon-namedpipe` (Sysmon 17/18 pipe-create/connect + peer-to-peer 445).
+  `adaptix-http-beacon` (T1071.001) is the shaped HTTP(S) listener, paired to
+  `http-c2-default-profile` (default-artifact fingerprint + rare-destination stacking).
+  Sliver was already covered (`https-beacon-sliver`, `mtls-c2-sliver`); these fill the
+  AdaptixC2 gap and add the first named-pipe-beacon detection to the corpus.
+
 ### Changed
 
 - **`claude-routines.yml` is a short caller of dotfiles-core's reusable workflow.** It
