@@ -7,6 +7,7 @@ attack:
   tactic: TA0011
   techniques: [T1573.002]
 platform: [windows, network]
+certs: [osep, crto]
 source: MITRE ATT&CK T1573.002; Sliver / Mythic mTLS C2
 pair: mtls-c2-ja3
 ---

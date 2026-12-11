@@ -7,6 +7,7 @@ attack:
   tactic: TA0007
   techniques: [T1087.002, T1069.002]
 platform: [windows, network]
+certs: [oscp, pnpt, cpts, crtp]
 source: hacktheplanet AD enumeration; ldapsearch / Get-ADUser / nxc ldap
 pair: ldap-recon-4662
 ---

@@ -7,6 +7,7 @@ attack:
   tactic: TA0006
   techniques: [T1557.001]
 platform: [windows, network]
+certs: [pnpt, cpts, crtp, crto]
 source: hacktheplanet §"Poisoning & relay — Responder / ntlmrelayx"
 pair: ntlm-relay-4624
 ---

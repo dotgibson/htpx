@@ -7,6 +7,7 @@ attack:
   tactic: TA0004
   techniques: [T1098]
 platform: [windows, network]
+certs: [cpts, crtp, crto]
 source: Elad Shamir, "Wagging the Dog: Abusing Resource-Based Constrained Delegation" (2019)
 pair: rbcd-5136
 ---

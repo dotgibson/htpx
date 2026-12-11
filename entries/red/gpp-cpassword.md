@@ -7,6 +7,7 @@ attack:
   tactic: TA0006
   techniques: [T1552.006]
 platform: [windows, network]
+certs: [oscp, pnpt, cpts, crtp]
 source: hacktheplanet §"Netbios-ssn / Microsoft-ds — TCP 139/445 (SMB)"
 pair: gpp-cpassword-5145
 ---

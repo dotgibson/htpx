@@ -7,6 +7,7 @@ attack:
   tactic: TA0006
   techniques: [T1555]
 platform: [windows, network]
+certs: [crtp, crto]
 source: Benjamin Delpy (mimikatz DPAPI) & Will Schroeder (SharpDPAPI), DPAPI research
 pair: dpapi-backupkey-4662
 ---

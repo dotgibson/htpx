@@ -7,6 +7,7 @@ attack:
   tactic: TA0006
   techniques: [T1528]
 platform: [windows, linux, cloud]
+certs: [cartp]
 source: Dr. Nestori Syynimaa (AADInternals), dirkjanm (ROADtools) & Secureworks CTU, device-code phishing
 pair: device-code-signin
 ---

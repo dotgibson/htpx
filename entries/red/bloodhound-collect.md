@@ -7,6 +7,7 @@ attack:
   tactic: TA0007
   techniques: [T1087.002, T1069.002, T1482]
 platform: [windows, network]
+certs: [oscp, pnpt, cpts, crtp, crto]
 source: SpecterOps BloodHound / SharpHound AD graph collection
 pair: bloodhound-collect-4662
 ---

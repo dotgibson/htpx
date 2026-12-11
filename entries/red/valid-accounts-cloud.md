@@ -7,6 +7,7 @@ attack:
   tactic: TA0001
   techniques: [T1078.004]
 platform: [cloud]
+certs: [cartp]
 source: MITRE ATT&CK T1078.004; credential stuffing against Entra
 pair: valid-accounts-signin
 ---

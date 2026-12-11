@@ -7,6 +7,7 @@ attack:
   tactic: TA0011
   techniques: [T1102.002]
 platform: [windows]
+certs: [osep, crto]
 source: MITRE ATT&CK T1102.002; web-service bidirectional C2
 pair: web-service-c2-beacon
 ---

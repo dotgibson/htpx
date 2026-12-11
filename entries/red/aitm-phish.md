@@ -7,6 +7,7 @@ attack:
   tactic: TA0001
   techniques: [T1566.002]
 platform: [cloud, network]
+certs: [cartp]
 source: Evilginx / adversary-in-the-middle M365 phishing
 pair: aitm-phish-signin
 ---

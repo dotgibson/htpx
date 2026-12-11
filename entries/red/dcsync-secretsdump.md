@@ -7,6 +7,7 @@ attack:
   tactic: TA0006
   techniques: [T1003.006]
 platform: [windows, network]
+certs: [pnpt, cpts, crtp, crto]
 source: hacktheplanet §"Active Directory — attack paths"
 pair: dcsync-4662
 ---

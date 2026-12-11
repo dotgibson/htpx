@@ -7,6 +7,7 @@ attack:
   tactic: TA0006
   techniques: [T1187]
 platform: [windows, network]
+certs: [crtp, crto]
 source: hacktheplanet §"Coercion -> relay -> domain compromise"
 pair: coercion-5145
 ---

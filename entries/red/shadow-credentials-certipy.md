@@ -7,6 +7,7 @@ attack:
   tactic: TA0006
   techniques: [T1556]
 platform: [windows, network]
+certs: [crtp, crto]
 source: Elad Shamir, "Shadow Credentials: Abusing Key Trust Account Mapping" (SpecterOps, 2021)
 pair: shadow-credentials-5136
 ---

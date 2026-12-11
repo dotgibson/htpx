@@ -7,6 +7,7 @@ attack:
   tactic: TA0011
   techniques: [T1095]
 platform: [windows, network]
+certs: [osep, crto]
 source: MITRE ATT&CK T1095; icmpsh / ptunnel ICMP tunneling
 pair: icmp-c2-volume
 ---

@@ -7,6 +7,7 @@ attack:
   tactic: TA0004
   techniques: [T1134.001]
 platform: [windows]
+certs: [oscp, pnpt, cpts]
 source: itm4n (PrintSpoofer) & BeichenDream (GodPotato), SeImpersonate abuse
 pair: potato-seimpersonate-4688
 ---

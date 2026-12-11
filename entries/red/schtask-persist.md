@@ -7,6 +7,7 @@ attack:
   tactic: TA0003
   techniques: [T1053.005]
 platform: [windows]
+certs: [oscp, pnpt, cpts, crto]
 source: hacktheplanet §"Persistence (authorized engagements only)"
 pair: schtask-4698
 ---

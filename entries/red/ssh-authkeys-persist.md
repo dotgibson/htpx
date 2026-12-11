@@ -7,6 +7,7 @@ attack:
   tactic: TA0003
   techniques: [T1098.004]
 platform: [linux]
+certs: [oscp, pnpt, cpts]
 source: MITRE ATT&CK T1098.004; SSH authorized_keys backdoor
 pair: ssh-authkeys-auditd
 ---

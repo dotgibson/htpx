@@ -7,6 +7,7 @@ attack:
   tactic: TA0006
   techniques: [T1649]
 platform: [windows, network]
+certs: [cpts, crtp, crto]
 source: hacktheplanet §"AD CS abuse — certipy (ESC1 shown)"
 pair: adcs-esc1-4886
 ---

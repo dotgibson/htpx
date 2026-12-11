@@ -7,6 +7,7 @@ attack:
   tactic: TA0007
   techniques: [T1135, T1087.002]
 platform: [windows, network]
+certs: [oscp, pnpt, cpts]
 source: hacktheplanet §"Netbios-ssn / Microsoft-ds — TCP 139/445 (SMB)"
 pair: smb-enum-5145
 ---

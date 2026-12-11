@@ -7,6 +7,7 @@ attack:
   tactic: TA0112
   techniques: [T1207]
 platform: [windows]
+certs: [crtp, crto]
 source: hacktheplanet §"Active Directory — attack paths"
 pair: dcshadow-4742
 ---

@@ -7,6 +7,7 @@ attack:
   tactic: TA0006
   techniques: [T1555.006]
 platform: [cloud]
+certs: [cartp]
 source: MITRE ATT&CK T1555.006; HAFNIUM / Shai-Hulud Key Vault secret theft
 pair: azure-keyvault-audit
 ---

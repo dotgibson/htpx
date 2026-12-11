@@ -7,6 +7,7 @@ attack:
   tactic: TA0006
   techniques: [T1558]
 platform: [windows, network]
+certs: [cpts, crtp, crto]
 source: Lee Christensen & Will Schroeder, "The Unintended Risks of Trusting Active Directory" (SpecterOps)
 pair: unconstrained-deleg-4624
 ---

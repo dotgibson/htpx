@@ -7,6 +7,7 @@ attack:
   tactic: TA0011
   techniques: [T1071.001]
 platform: [windows, network]
+certs: [osep, crto]
 source: MITRE ATT&CK TA0011; Sliver / Cobalt Strike / Havoc C2 tradecraft
 pair: https-beacon-jitter
 ---

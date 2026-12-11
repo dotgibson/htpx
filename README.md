@@ -84,6 +84,7 @@ wider context.
 | `entries/blue/*.md` | detections (frontmatter + SPL/KQL), paired back to a red entry |
 | `gen-views.sh` | renders entry-backed blocks into the flat views (`--check` drift-gates) |
 | `scripts/attack-check.py` | verifies every ATT&CK tag against the release in `attack.lock`; retags revoked IDs |
+| `scripts/cert-tracks.txt` | the allowlist of certification tracks a red entry's `certs:` field may name |
 
 ### Languages
 
@@ -160,6 +161,31 @@ from an oversight, which is how two of them survived several rounds of triage. T
 note is the difference between "this hole is known and reasoned" and "someone
 forgot" — see [#97](https://github.com/dotgibson/htpx/issues/97).
 
+### Cert tracks
+
+A red entry may also carry an optional top-level **`certs:`** list naming the
+offensive certifications whose syllabus the technique falls under, so coverage can
+be grouped and viewed per track. It lives on the **red** entry only — a cert track
+is an attribute of the attack, and the blue side is reached through `pair:` (as the
+ATT&CK tags already are). The allowlist is
+[`scripts/cert-tracks.txt`](scripts/cert-tracks.txt), so a new track is a row there
+before it is a tag; CI rejects an unknown slug or a `certs:` on a blue entry.
+
+| Slug | Track | Vendor |
+| --- | --- | --- |
+| `oscp` | Offensive Security Certified Professional (PEN-200) | OffSec |
+| `osep` | Offensive Security Experienced Penetration Tester (PEN-300) | OffSec |
+| `pnpt` | Practical Network Penetration Tester | TCM Security |
+| `crtp` | Certified Red Team Professional | Altered Security |
+| `crto` | Certified Red Team Operator | Zero-Point Security |
+| `cpts` | Certified Penetration Testing Specialist | Hack The Box |
+| `cartp` | Certified Azure Red Team Professional | Altered Security |
+
+Not every technique maps to a track. The AWS / GCP / Kubernetes / SaaS / CI-CD
+slice is deliberately left untagged — no track in this list covers it, and an empty
+cert field there is an honest coverage gap, not an oversight. The Entra/Azure slice
+carries `cartp`.
+
 <p align="right">(<a href="#readme-top">back to top</a>)</p>
 
 <!-- CONTRIBUTING -->
@@ -171,7 +197,9 @@ is entry-first:
 1. **Author the pair.** Add the red + blue entry (`entries/red|blue/*.md`) with
    ATT&CK tags and a `pair:` link; normalize command placeholders to `{{slots}}`.
    If the technique genuinely has no counterpart, set `pair: null` **and** a
-   `pair_note:` giving the reason — CI rejects an unexplained `null`.
+   `pair_note:` giving the reason — CI rejects an unexplained `null`. Where the
+   technique maps to a certification syllabus, add a `certs:` list from
+   `scripts/cert-tracks.txt` (red entries only).
 2. **Bump the count.** The `## The Corpus` paragraph opens with "N paired
    attack/detection concepts" — CI asserts that N against the real pair count in
    `entries/`, so a PR that adds or removes a pair must move it. The failing step

@@ -7,6 +7,7 @@ attack:
   tactic: TA0008
   techniques: [T1550.002]
 platform: [windows, network]
+certs: [oscp, pnpt, cpts, crtp, crto]
 source: hacktheplanet §"Active Directory — attack paths" (PtH / overpass-the-hash)
 pair: lateral-4624-fanout
 ---

@@ -7,6 +7,7 @@ attack:
   tactic: TA0011
   techniques: [T1071.001]
 platform: [windows, network]
+certs: [osep, crto]
 source: MITRE ATT&CK T1071.001; AdaptixC2 BeaconHTTP listener + profile tradecraft
 pair: http-c2-default-profile
 ---

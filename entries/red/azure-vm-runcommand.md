@@ -7,6 +7,7 @@ attack:
   tactic: TA0002
   techniques: [T1651]
 platform: [cloud]
+certs: [cartp]
 source: MITRE ATT&CK T1651; APT29 Azure Run Command / AOBO
 pair: azure-runcommand-activity
 ---

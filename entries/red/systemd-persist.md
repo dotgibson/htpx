@@ -7,6 +7,7 @@ attack:
   tactic: TA0003
   techniques: [T1543.002]
 platform: [linux]
+certs: [oscp, pnpt, cpts]
 source: MITRE ATT&CK T1543.002; systemd unit persistence
 pair: systemd-persist-auditd
 ---

@@ -7,6 +7,7 @@ attack:
   tactic: TA0011
   techniques: [T1090.004]
 platform: [windows, network]
+certs: [osep, crto]
 source: MITRE ATT&CK T1090.004; malleable-profile domain fronting
 pair: domain-fronting-sni-mismatch
 ---
