@@ -22,15 +22,34 @@ GitHub Release; `sync-fanout.yml` then opens the Offense sync PR.
 
 ### Added
 
+- **Cloud attack track — 8 AWS + Azure/Entra red↔blue pairs.** Fills the biggest
+  cloud gaps on the coverage scoreboard, matching the breadth the corpus already
+  had for GCP. AWS: `aws-ssm-command-exec` (T1651, SSM SendCommand/StartSession
+  as root with no SSH) ↔ `aws-ssm-command-cloudtrail`; `aws-secrets-manager-dump`
+  (T1555.006, Secrets Manager + SSM Parameter Store bulk read) ↔
+  `aws-secrets-cloudtrail`; `aws-cloudtrail-disable` (T1685.002, StopLogging /
+  event-selector gutting) ↔ `aws-cloudtrail-disable-audit`; `aws-imds-creds`
+  (T1552.005, IMDSv1 SSRF → STS role creds) ↔ `aws-imds-cloudtrail`. Azure/Entra
+  (all `certs: [cartp]`): `azuread-azurehound` (T1087.004/T1069.003/T1526, the
+  cloud twin of SharpHound) ↔ `azuread-azurehound-signin`;
+  `azure-managed-identity-token` (T1552.005, MI IMDS token theft) ↔
+  `azure-managed-identity-activity`; `azure-storage-key-exfil` (T1530, account
+  key / SAS blob exfil) ↔ `azure-storage-activity`; `azure-automation-runbook`
+  (T1648, serverless exec as the Automation identity) ↔
+  `azure-automation-activity`. Cloud detections stay companion-only (CloudTrail /
+  KQL-Azure-Activity / KQL-Entra), as the rest of the cloud slice already is.
+
 - **Cert-track tags (`certs:`).** Red entries gain an optional top-level `certs:`
   list naming the offensive certifications whose syllabus the technique falls under,
   so the corpus can be grouped and coverage viewed per track. The allowlist is the
   new `scripts/cert-tracks.txt` (oscp, osep, pnpt, crtp, crto, cpts, cartp); a CI
   step rejects an unknown slug or a `certs:` on a blue entry (the field is red-only —
-  the blue side is reached through `pair:`, as the ATT&CK tags are). 51 red entries
-  tagged across the AD, Linux-privesc, evasion/C2 and Entra/Azure slices; the AWS /
-  GCP / Kubernetes / SaaS / CI-CD slice is deliberately left untagged, an honest gap
-  against these tracks rather than an oversight.
+  the blue side is reached through `pair:`, as the ATT&CK tags are). 55 red entries
+  tagged across the AD, Linux-privesc, evasion/C2 and Entra/Azure slices (the four
+  new `azuread-azurehound` / `azure-managed-identity-token` / `azure-storage-key-exfil`
+  / `azure-automation-runbook` entries carry `cartp`); the AWS / GCP / Kubernetes /
+  SaaS / CI-CD slice is deliberately left untagged, an honest gap against these
+  tracks rather than an oversight.
 
 - **AdaptixC2 C2 pairs — `adaptix-smb-beacon` and `adaptix-http-beacon`.** Two red
   entries for the AdaptixC2 framework, each paired to its detection. `adaptix-smb-beacon`
