@@ -115,3 +115,30 @@ jobs:
             fail=1
           fi
           exit $fail
+      - name: cert-track tags are known and red-only
+        run: |
+          # `certs:` groups an attack by the offensive certification whose syllabus it
+          # falls under. The allowlist is scripts/cert-tracks.txt (column 1), so a new
+          # track is a row there before it is a tag — otherwise a typo ('ocsp') or an
+          # invented slug reaches the corpus and the per-track rollup silently undercounts.
+          # The field lives on RED only: a cert track is an attribute of the attack, and
+          # the blue side is reached through pair: (as tactic/technique already are), so a
+          # certs: on a blue entry is a mistake, not a second source of truth.
+          fail=0
+          allow=$(grep -vE '^\s*#|^\s*$' scripts/cert-tracks.txt | cut -f1 | sort -u)
+          _certs() { awk '/^---/{n++;next} n==1 && /^certs:/{sub(/.*certs:[[:space:]]*/,"");gsub(/[][ ]/,"");print;exit}' "$1"; }
+          for f in entries/blue/*.md; do
+            [ -z "$(_certs "$f")" ] || { echo "BLUE certs: — $f (cert tags are red-only)"; fail=1; }
+          done
+          tagged=0
+          for f in entries/red/*.md; do
+            c=$(_certs "$f")
+            [ -n "$c" ] || continue
+            tagged=$((tagged + 1))
+            for s in $(echo "$c" | tr ',' ' '); do
+              echo "$allow" | grep -qxF "$s" \
+                || { echo "UNKNOWN cert track '$s' in $f — add it to scripts/cert-tracks.txt or fix the tag"; fail=1; }
+            done
+          done
+          echo "cert-track tags: $tagged red entries tagged across $(echo "$allow" | wc -w) tracks"
+          exit $fail

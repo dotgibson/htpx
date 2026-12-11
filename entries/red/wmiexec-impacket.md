@@ -7,6 +7,7 @@ attack:
   tactic: TA0002
   techniques: [T1047]
 platform: [windows, network]
+certs: [oscp, pnpt, cpts, crto]
 source: hacktheplanet §"Lateral movement & remote execution"
 pair: wmiexec-4688
 ---

@@ -7,6 +7,7 @@ attack:
   tactic: TA0003
   techniques: [T1098.001]
 platform: [cloud]
+certs: [cartp]
 source: Mandiant / dirkjanm, Entra service-principal abuse
 pair: sp-cred-auditlogs
 ---

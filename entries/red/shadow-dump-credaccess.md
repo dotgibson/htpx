@@ -7,6 +7,7 @@ attack:
   tactic: TA0006
   techniques: [T1003.008]
 platform: [linux]
+certs: [crtp, crto]
 source: MITRE ATT&CK T1003.008; unshadow + hashcat
 pair: shadow-dump-auditd
 ---

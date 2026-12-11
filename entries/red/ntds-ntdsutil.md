@@ -7,6 +7,7 @@ attack:
   tactic: TA0006
   techniques: [T1003.003]
 platform: [windows]
+certs: [pnpt, cpts, crtp, crto]
 source: hacktheplanet §"DCSync / NTDS dump"
 pair: ntds-ntdsutil-4688
 ---

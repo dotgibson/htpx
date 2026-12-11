@@ -7,6 +7,7 @@ attack:
   tactic: TA0004
   techniques: [T1548.001]
 platform: [linux]
+certs: [oscp, pnpt, cpts]
 source: MITRE ATT&CK T1548.001; GTFOBins SUID escapes
 pair: suid-abuse-auditd
 ---

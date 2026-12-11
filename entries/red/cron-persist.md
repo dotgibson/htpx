@@ -7,6 +7,7 @@ attack:
   tactic: TA0003
   techniques: [T1053.003]
 platform: [linux]
+certs: [oscp, pnpt, cpts]
 source: MITRE ATT&CK T1053.003; Linux cron persistence
 pair: cron-persist-auditd
 ---

@@ -7,6 +7,7 @@ attack:
   tactic: TA0006
   techniques: [T1552.004]
 platform: [linux]
+certs: [oscp, pnpt, cpts]
 source: MITRE ATT&CK T1552.004; SSH private-key harvesting
 pair: ssh-key-theft-auditd
 ---

@@ -7,6 +7,7 @@ attack:
   tactic: TA0006
   techniques: [T1558.003]
 platform: [windows, network]
+certs: [oscp, pnpt, cpts, crtp, crto]
 source: hacktheplanet §"Microsoft Windows Kerberos — TCP 88"
 pair: kerberoasting-4769
 ---

@@ -7,6 +7,7 @@ attack:
   tactic: TA0011
   techniques: [T1071.004]
 platform: [windows, network]
+certs: [osep, crto]
 source: MITRE ATT&CK TA0011; iodine / dnscat2 / Sliver DNS listeners
 pair: dns-tunnel-sysmon-22
 ---

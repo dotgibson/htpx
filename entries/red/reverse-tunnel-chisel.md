@@ -7,6 +7,7 @@ attack:
   tactic: TA0011
   techniques: [T1572]
 platform: [windows, network]
+certs: [oscp, pnpt, cpts, osep, crto]
 source: MITRE ATT&CK T1572; chisel / ligolo-ng protocol tunneling
 pair: reverse-tunnel-detect
 ---

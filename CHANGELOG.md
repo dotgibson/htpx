@@ -22,6 +22,16 @@ GitHub Release; `sync-fanout.yml` then opens the Offense sync PR.
 
 ### Added
 
+- **Cert-track tags (`certs:`).** Red entries gain an optional top-level `certs:`
+  list naming the offensive certifications whose syllabus the technique falls under,
+  so the corpus can be grouped and coverage viewed per track. The allowlist is the
+  new `scripts/cert-tracks.txt` (oscp, osep, pnpt, crtp, crto, cpts, cartp); a CI
+  step rejects an unknown slug or a `certs:` on a blue entry (the field is red-only —
+  the blue side is reached through `pair:`, as the ATT&CK tags are). 51 red entries
+  tagged across the AD, Linux-privesc, evasion/C2 and Entra/Azure slices; the AWS /
+  GCP / Kubernetes / SaaS / CI-CD slice is deliberately left untagged, an honest gap
+  against these tracks rather than an oversight.
+
 - **AdaptixC2 C2 pairs — `adaptix-smb-beacon` and `adaptix-http-beacon`.** Two red
   entries for the AdaptixC2 framework, each paired to its detection. `adaptix-smb-beacon`
   (T1090.001) is egress-less internal C2 over an SMB named pipe, paired to

@@ -7,6 +7,7 @@ attack:
   tactic: TA0003
   techniques: [T1546.003]
 platform: [windows]
+certs: [cpts, crto]
 source: hacktheplanet §"Persistence (authorized engagements only)"
 pair: wmi-subscription-sysmon
 ---

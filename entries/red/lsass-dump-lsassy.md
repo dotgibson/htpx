@@ -7,6 +7,7 @@ attack:
   tactic: TA0006
   techniques: [T1003.001]
 platform: [windows, network]
+certs: [oscp, pnpt, cpts, crtp, crto]
 source: hacktheplanet §"Lateral movement & remote execution"
 pair: lsass-4656
 ---

@@ -7,6 +7,7 @@ attack:
   tactic: TA0006
   techniques: [T1528]
 platform: [cloud]
+certs: [cartp]
 source: Microsoft / Mandiant, illicit consent grant attacks
 pair: consent-grant-auditlogs
 ---

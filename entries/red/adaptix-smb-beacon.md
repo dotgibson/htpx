@@ -7,6 +7,7 @@ attack:
   tactic: TA0011
   techniques: [T1090.001]
 platform: [windows]
+certs: [osep, crto]
 source: MITRE ATT&CK T1090.001; AdaptixC2 BeaconSMB / Cobalt Strike SMB beacon tradecraft
 pair: smb-beacon-namedpipe
 ---

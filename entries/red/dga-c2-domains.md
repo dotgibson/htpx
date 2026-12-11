@@ -7,6 +7,7 @@ attack:
   tactic: TA0011
   techniques: [T1568.002]
 platform: [windows, network]
+certs: [osep, crto]
 source: MITRE ATT&CK T1568.002; domain-generation-algorithm C2
 pair: dga-nxdomain-entropy
 ---

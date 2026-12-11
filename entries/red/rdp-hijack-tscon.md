@@ -7,6 +7,7 @@ attack:
   tactic: TA0008
   techniques: [T1563.002]
 platform: [windows, network]
+certs: [cpts, crto]
 source: hacktheplanet §"Lateral movement & remote execution"
 pair: rdp-hijack-4688
 ---

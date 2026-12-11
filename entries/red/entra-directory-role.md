@@ -7,6 +7,7 @@ attack:
   tactic: TA0003
   techniques: [T1098.003]
 platform: [cloud]
+certs: [cartp]
 source: Entra ID directory-role abuse (privileged role assignment)
 pair: entra-role-assign-audit
 ---

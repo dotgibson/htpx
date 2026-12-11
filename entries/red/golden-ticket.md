@@ -7,6 +7,7 @@ attack:
   tactic: TA0006
   techniques: [T1558.001]
 platform: [windows]
+certs: [pnpt, crtp, crto]
 source: hacktheplanet §"Microsoft Windows Kerberos — TCP 88"
 pair: golden-ticket-4769
 ---

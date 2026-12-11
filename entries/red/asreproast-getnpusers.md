@@ -7,6 +7,7 @@ attack:
   tactic: TA0006
   techniques: [T1558.004]
 platform: [windows, network]
+certs: [oscp, pnpt, cpts, crtp, crto]
 source: hacktheplanet §"User enum (no creds) + AS-REP roast (no-preauth accounts)"
 pair: asrep-roast-4768
 ---
