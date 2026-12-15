@@ -6,7 +6,13 @@
 # the engagement env, and copy the command(s) to the clipboard.
 #
 #   htpx                 # pick an attack; fills {{slots}} from $RHOST/$LHOST/... and copies
+#   htpx --plan          # pick an emulation PLAN, then walk its chain step by step
 #   htpx --preview FILE  # internal: render an entry + its paired detection (fzf preview)
+#
+# An emulation plan (plans/*.md) is an ordered chain of EXISTING red ids mapped to a
+# threat actor — `--plan` picks one, then fzf-walks its steps in order, previewing each
+# attack beside its detection; picking a step fills + copies that command like the
+# default picker does.
 #
 # Slots are filled from these env vars (unset slots are left literal + flagged):
 #   {{rhost}}=$RHOST  {{lhost}}=$LHOST  {{domain}}=$DOMAIN  {{user}}=$USER_T
@@ -24,6 +30,7 @@ shopt -u patsub_replacement 2>/dev/null || true
 
 HERE="$(cd -- "$(dirname -- "${BASH_SOURCE[0]:-$0}")" && pwd)"
 ENTRIES="$HERE/entries"
+PLANS="$HERE/plans"
 
 # Read a scalar field from ONLY the YAML frontmatter (the first --- … --- block),
 # so a `pair:`/`title:` that appears later in the body (an example, a note) can't be
@@ -42,35 +49,6 @@ _render() {
   elif command -v batcat >/dev/null 2>&1; then batcat --color=always --style=plain -- "$1"
   else cat -- "$1"; fi
 }
-
-# ── internal: fzf preview — show the red entry, then its paired blue detection ──
-if [[ "${1:-}" == "--preview" ]]; then
-  file="${2:?--preview needs a file}"
-  _render "$file"
-  pair="$(_field "$file" pair)"
-  if [[ -n "$pair" && "$pair" != "null" ]]; then
-    # the pair id lives in the OTHER colour's dir; find it without assuming which.
-    mate="$(grep -rl "^id:[[:space:]]*$pair\$" "$ENTRIES" 2>/dev/null | head -n1)"
-    if [[ -n "$mate" ]]; then
-      printf '\n\033[1;34m── paired detection ─────────────────────────\033[0m\n'
-      _render "$mate"
-    fi
-  fi
-  exit 0
-fi
-
-command -v fzf >/dev/null 2>&1 || { echo "htpx: needs fzf" >&2; exit 1; }
-
-# ── pick an attack (red entries), previewing it + its detection ────────────────
-sel="$(
-  while IFS= read -r f; do
-    printf '%s\t%s\n' "$(_field "$f" title)" "$f"
-  done < <(find "$ENTRIES/red" -name '*.md' | sort) |
-    fzf --with-nth=1 --delimiter=$'\t' --prompt='attack ❯ ' \
-        --preview="$0 --preview {2}" --preview-window=right,62%
-)"
-[[ -n "$sel" ]] || exit 0
-file="${sel#*$'\t'}"
 
 # ── fill {{slots}} from the engagement env (unset → left literal, then flagged) ─
 # Guarded bash string-replacement, NOT sed: a `}` inside a `${VAR:-{{slot}}}`
@@ -91,27 +69,102 @@ fill() { # stdin -> stdout, substituting {{slot}} from the named env var when se
   printf '%s' "$s"
 }
 
-# extract the fenced command block(s) from the entry body, then fill slots
-cmd="$(awk '/^```/{f=!f; next} f' "$file" | fill)"
+# ── extract the fenced command block(s) from a red entry, fill slots, copy ──────
+# Shared by the default attack picker and the plan step walker, so both behave
+# identically: flag unfilled slots first, then copy via the first clipboard tool.
+emit_cmd() {
+  local file="$1" cmd
+  cmd="$(awk '/^```/{f=!f; next} f' "$file" | fill)"
 
-# Flag any unfilled slots FIRST — before the copy + "copied" line — so a half-filled
-# command isn't pasted blind under a success message.
-if printf '%s' "$cmd" | grep -oq '{{[a-z_]*}}'; then
-  # shellcheck disable=SC2016  # $RHOST/$LHOST here are literal advice text, not expansions
-  printf '\033[33munfilled:\033[0m %s  (export $RHOST/$LHOST/... and re-run)\n' \
-    "$(printf '%s' "$cmd" | grep -o '{{[a-z_]*}}' | sort -u | tr '\n' ' ')" >&2
+  # Flag any unfilled slots FIRST — before the copy + "copied" line — so a half-filled
+  # command isn't pasted blind under a success message.
+  if printf '%s' "$cmd" | grep -oq '{{[a-z_]*}}'; then
+    # shellcheck disable=SC2016  # $RHOST/$LHOST here are literal advice text, not expansions
+    printf '\033[33munfilled:\033[0m %s  (export $RHOST/$LHOST/... and re-run)\n' \
+      "$(printf '%s' "$cmd" | grep -o '{{[a-z_]*}}' | sort -u | tr '\n' ' ')" >&2
+  fi
+
+  # Copy via the first clipboard tool available — the Core `clip` helper first (so
+  # dotfiles users keep their integration), then the platform natives, so htpx works
+  # standalone on macOS / Wayland / X11. Falls back to stdout when none is present.
+  local c
+  local -a _clip=()
+  for c in "clip" "pbcopy" "wl-copy" "xclip -selection clipboard" "xsel --clipboard --input"; do
+    if command -v "${c%% *}" >/dev/null 2>&1; then read -r -a _clip <<<"$c"; break; fi
+  done
+  if ((${#_clip[@]})); then
+    printf '%s' "$cmd" | "${_clip[@]}"
+    printf '%s\n\n\033[2mcopied to clipboard\033[0m\n' "$cmd" >&2
+  else
+    printf '%s\n' "$cmd"
+  fi
+}
+
+# ── internal: fzf preview — show the red entry, then its paired blue detection ──
+if [[ "${1:-}" == "--preview" ]]; then
+  file="${2:?--preview needs a file}"
+  _render "$file"
+  pair="$(_field "$file" pair)"
+  if [[ -n "$pair" && "$pair" != "null" ]]; then
+    # the pair id lives in the OTHER colour's dir; find it without assuming which.
+    mate="$(grep -rl "^id:[[:space:]]*$pair\$" "$ENTRIES" 2>/dev/null | head -n1)"
+    if [[ -n "$mate" ]]; then
+      printf '\n\033[1;34m── paired detection ─────────────────────────\033[0m\n'
+      _render "$mate"
+    fi
+  fi
+  exit 0
 fi
 
-# Copy via the first clipboard tool available — the Core `clip` helper first (so
-# dotfiles users keep their integration), then the platform natives, so htpx works
-# standalone on macOS / Wayland / X11. Falls back to stdout when none is present.
-_clip=()
-for c in "clip" "pbcopy" "wl-copy" "xclip -selection clipboard" "xsel --clipboard --input"; do
-  if command -v "${c%% *}" >/dev/null 2>&1; then read -r -a _clip <<<"$c"; break; fi
-done
-if ((${#_clip[@]})); then
-  printf '%s' "$cmd" | "${_clip[@]}"
-  printf '%s\n\n\033[2mcopied to clipboard\033[0m\n' "$cmd" >&2
-else
-  printf '%s\n' "$cmd"
+# ── internal: fzf preview for the plan picker — render the plan (prose + chain) ─
+if [[ "${1:-}" == "--plan-preview" ]]; then
+  _render "${2:?--plan-preview needs a file}"
+  exit 0
 fi
+
+# ── pick an emulation plan, then walk its chain step by step ───────────────────
+if [[ "${1:-}" == "--plan" ]]; then
+  command -v fzf >/dev/null 2>&1 || { echo "htpx: needs fzf" >&2; exit 1; }
+  [[ -d "$PLANS" ]] || { echo "htpx: no plans/ directory here" >&2; exit 1; }
+
+  psel="$(
+    while IFS= read -r f; do
+      printf '%s\t%s\n' "$(_field "$f" title)" "$f"
+    done < <(find "$PLANS" -name '*.md' | sort) |
+      fzf --with-nth=1 --delimiter=$'\t' --prompt='plan ❯ ' \
+          --preview="$0 --plan-preview {2}" --preview-window=right,62%
+  )"
+  [[ -n "$psel" ]] || exit 0
+  plan="${psel#*$'\t'}"
+
+  # Each numbered chain line carries the red id in the first `backticks`; show the
+  # step text, preview the attack beside its detection, picking one fills + copies.
+  ssel="$(
+    awk '/^[0-9]+\. /{
+           line=$0
+           if (match(line, /`[^`]+`/)) {
+             id=substr(line, RSTART+1, RLENGTH-2)
+             gsub(/`/, "", line)
+             print id "\t" line
+           }
+         }' "$plan" |
+      fzf --with-nth=2 --delimiter=$'\t' --prompt='step ❯ ' \
+          --preview="$0 --preview $ENTRIES/red/{1}.md" --preview-window=right,62%
+  )"
+  [[ -n "$ssel" ]] || exit 0
+  emit_cmd "$ENTRIES/red/${ssel%%$'\t'*}.md"
+  exit 0
+fi
+
+command -v fzf >/dev/null 2>&1 || { echo "htpx: needs fzf" >&2; exit 1; }
+
+# ── pick an attack (red entries), previewing it + its detection ────────────────
+sel="$(
+  while IFS= read -r f; do
+    printf '%s\t%s\n' "$(_field "$f" title)" "$f"
+  done < <(find "$ENTRIES/red" -name '*.md' | sort) |
+    fzf --with-nth=1 --delimiter=$'\t' --prompt='attack ❯ ' \
+        --preview="$0 --preview {2}" --preview-window=right,62%
+)"
+[[ -n "$sel" ]] || exit 0
+emit_cmd "${sel#*$'\t'}"

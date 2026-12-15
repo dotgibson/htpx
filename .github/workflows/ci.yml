@@ -142,3 +142,47 @@ jobs:
           done
           echo "cert-track tags: $tagged red entries tagged across $(echo "$allow" | wc -w) tracks"
           exit $fail
+      - name: emulation plans resolve + count (offline)
+        run: |
+          # plans/*.md chain EXISTING red entries into an ordered threat-actor sequence —
+          # they add no attack content, so every numbered step must resolve to a real
+          # entries/red/ id. A plan id must equal its filename, be unique, and not collide
+          # with an entry id (the htpx front end and the Defense purple-loop rollup both
+          # locate a plan by id). README's "N emulation plans" line is asserted the same
+          # way the corpus count is, so it cannot go stale. Offline, like every gate here.
+          fail=0
+          _pid() { awk -F': *' '/^---/{n++;next} n==1 && $1=="id"{print $2;exit}' "$1"; }
+          entry_ids=$(for e in entries/red/*.md entries/blue/*.md; do _pid "$e"; done | sort -u)
+          seen=" "
+          plans=0
+          for p in plans/*.md; do
+            [ -e "$p" ] || continue
+            plans=$((plans + 1))
+            id=$(_pid "$p"); base=$(basename "$p" .md)
+            [ "$id" = "$base" ] || { echo "PLAN id/filename mismatch: $p -> id '$id'"; fail=1; }
+            case "$seen" in *" $id "*) echo "DUPLICATE plan id: $id"; fail=1 ;; esac
+            seen="$seen$id "
+            if printf '%s\n' "$entry_ids" | grep -qxF "$id"; then
+              echo "PLAN id collides with an entry id: $id"; fail=1
+            fi
+            steps=0
+            for ref in $(awk '/^[0-9]+\. /{ if (match($0,/`[^`]+`/)) print substr($0,RSTART+1,RLENGTH-2); else print "__NONE__" }' "$p"); do
+              steps=$((steps + 1))
+              if [ "$ref" = "__NONE__" ]; then
+                echo "PLAN $id has a numbered step with no \`attack-id\`"; fail=1; continue
+              fi
+              [ -f "entries/red/$ref.md" ] || { echo "PLAN $id step references missing red entry: $ref"; fail=1; }
+            done
+            [ "$steps" -gt 0 ] || { echo "PLAN $id has no ## Chain steps"; fail=1; }
+          done
+          echo "emulation plans: $plans"
+          claimed=$(awk 'match($0, /[0-9]+ emulation plans/){ n=substr($0,RSTART); sub(/ .*/,"",n); print n; exit }' README.md)
+          if [ -z "$claimed" ]; then
+            echo "README COUNT MISSING: no 'N emulation plans' line in README.md — the plan count must stay greppable."
+            fail=1
+          elif [ "$claimed" != "$plans" ]; then
+            echo "README COUNT STALE: README.md claims $claimed emulation plans, plans/ has $plans."
+            echo "  fix: sed -i 's/$claimed emulation plans/$plans emulation plans/' README.md"
+            fail=1
+          fi
+          exit $fail

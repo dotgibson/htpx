@@ -186,6 +186,25 @@ slice is deliberately left untagged — no track in this list covers it, and an 
 cert field there is an honest coverage gap, not an oversight. The Entra/Azure slice
 carries `cartp`.
 
+### Emulation plans
+
+Beyond the atomic pairs, `plans/` holds **2 emulation plans** — ordered chains of
+existing red ids mapped to a threat actor, so you can run a whole intrusion end to
+end instead of one technique at a time. A plan adds **no** attack content: each step
+points at an `entries/red/` id and inherits that entry's ATT&CK tags and paired
+detection. Browse one with `htpx --plan` — pick the actor, then walk the chain step
+by step, each attack previewed beside the telemetry it trips.
+
+The first two contrast on purpose. `ransomware-affiliate` (on-prem AD, foothold to
+encryption) is almost fully detected end to end; `entra-azure-intrusion`
+(identity-first cloud) is mostly blind, because the cloud slice has companion-only
+analytics and no replay plane. `dotfiles-Defense` turns each plan into a **detection
+pack** — a purple-loop rollup saying, per step, whether a detection here catches it
+and has been proven to fire.
+
+CI asserts the `N emulation plans` count against `plans/`, that every step id resolves
+to a real red entry, and that a plan id never collides with an entry id.
+
 <p align="right">(<a href="#readme-top">back to top</a>)</p>
 
 <!-- CONTRIBUTING -->
