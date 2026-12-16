@@ -123,7 +123,7 @@ frontmatter fields it needs with `awk`.
 <!-- THE CORPUS -->
 ## The Corpus
 
-118 paired attack/detection concepts (plus two unpaired recon entries), spanning
+119 paired attack/detection concepts (plus two unpaired recon entries), spanning
 Reconnaissance, Initial Access, Execution, Persistence, Privilege Escalation,
 Stealth, Defense Impairment, Credential Access, Discovery, Lateral Movement,
 Collection, Command & Control, Exfiltration, and Impact — across on-prem AD, a multi-cloud slice
