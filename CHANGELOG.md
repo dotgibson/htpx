@@ -22,6 +22,17 @@ GitHub Release; `sync-fanout.yml` then opens the Offense sync PR.
 
 ### Added
 
+- **DCSync rights earned via WriteDacl — the ACL-abuse grant.** Closes the gap the HTB
+  Forest write-up kept flagging: the existing DCSync pair (`dcsync-secretsdump` ↔
+  `dcsync-4662`) assumes you already hold the replication rights, but Forest *earned*
+  them by abusing `WriteDacl` over the domain head. `dcsync-rights-writedacl` (T1098,
+  write a DS-Replication-Get-Changes[-All] ACE onto the domain object with
+  `bloodyAD add dcsync` / `impacket-dacledit` / PowerView — the Account Operators →
+  Exchange Windows Permissions group chain as the real-world path) ↔ `dcsync-rights-5136`
+  (Security `5136` on the domain head's `nTSecurityDescriptor` carrying the replication
+  extended-right GUIDs — catch the grant, not the dump; pivot to `dcsync-4662` for the
+  replication it enables). Both tagged TA0004/T1098, mirroring the corpus's other
+  ACL-write pairs (`rbcd-*`, `shadow-credentials-*`).
 - **Autologon registry credentials pair + OSINT username enumeration (recon).** Two
   gaps the HTB Sauna write-up surfaced. `autologon-creds-registry` (T1552.002, Winlogon
   `DefaultPassword` cleartext lift) ↔ `autologon-creds-sysmon13` (Sysmon 13 on the
