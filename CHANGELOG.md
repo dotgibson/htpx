@@ -30,6 +30,19 @@ GitHub Release; `sync-fanout.yml` then opens the Offense sync PR.
   `username-anarchy`) ships unpaired — external recon off the target's own site leaves
   no defender telemetry; the first visible event is the downstream roast/spray it feeds.
   Adds the Reconnaissance (TA0043) tactic to the corpus.
+- **Emulation plans — chain the corpus into full threat-actor sequences.** New
+  top-level `plans/` directory: each plan is an ordered chain of existing red ids
+  mapped to a threat actor, adding **no** attack content — a step inherits its red
+  entry's ATT&CK tags and paired detection. Two to start, chosen to contrast:
+  `ransomware-affiliate` (on-prem AD, foothold → encryption, almost fully detected
+  end to end) and `entra-azure-intrusion` (identity-first cloud, mostly blind by
+  design — companion-only analytics, no replay plane). Browse one with `htpx --plan`:
+  pick the actor, then walk the chain step by step, each attack previewed beside its
+  detection. A new offline CI gate asserts every step id resolves to a real red
+  entry, that a plan id is unique and never collides with an entry id, and the
+  `N emulation plans` count in the README. `dotfiles-Defense` consumes plans from the
+  pinned corpus to generate the matching per-step detection pack (the purple-loop
+  rollup).
 - **Cloud attack track — 8 AWS + Azure/Entra red↔blue pairs.** Fills the biggest
   cloud gaps on the coverage scoreboard, matching the breadth the corpus already
   had for GCP. AWS: `aws-ssm-command-exec` (T1651, SSM SendCommand/StartSession
