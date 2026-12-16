@@ -22,6 +22,14 @@ GitHub Release; `sync-fanout.yml` then opens the Offense sync PR.
 
 ### Added
 
+- **Autologon registry credentials pair + OSINT username enumeration (recon).** Two
+  gaps the HTB Sauna write-up surfaced. `autologon-creds-registry` (T1552.002, Winlogon
+  `DefaultPassword` cleartext lift) ↔ `autologon-creds-sysmon13` (Sysmon 13 on the
+  autologon write — detect the config, triage by the reader). `osint-username-enum`
+  (T1589.003, employee names off a public "team" page → logon-name permutations with
+  `username-anarchy`) ships unpaired — external recon off the target's own site leaves
+  no defender telemetry; the first visible event is the downstream roast/spray it feeds.
+  Adds the Reconnaissance (TA0043) tactic to the corpus.
 - **Cloud attack track — 8 AWS + Azure/Entra red↔blue pairs.** Fills the biggest
   cloud gaps on the coverage scoreboard, matching the breadth the corpus already
   had for GCP. AWS: `aws-ssm-command-exec` (T1651, SSM SendCommand/StartSession

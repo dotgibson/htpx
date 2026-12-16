@@ -123,10 +123,10 @@ frontmatter fields it needs with `awk`.
 <!-- THE CORPUS -->
 ## The Corpus
 
-117 paired attack/detection concepts (plus one unpaired recon entry), spanning
-Initial Access, Execution, Persistence, Privilege Escalation, Stealth, Defense
-Impairment, Credential Access, Discovery, Lateral Movement, Collection, Command
-& Control, Exfiltration, and Impact — across on-prem AD, a multi-cloud slice
+118 paired attack/detection concepts (plus two unpaired recon entries), spanning
+Reconnaissance, Initial Access, Execution, Persistence, Privilege Escalation,
+Stealth, Defense Impairment, Credential Access, Discovery, Lateral Movement,
+Collection, Command & Control, Exfiltration, and Impact — across on-prem AD, a multi-cloud slice
 (Entra/M365, Azure ARM, AWS, GCP), Kubernetes, Okta, Google Workspace, CI/CD
 (GitHub Actions, GitLab, Jenkins), Harbor, HashiCorp Vault, Terraform Cloud,
 Snowflake, Cloudflare, the npm + PyPI registries, and Slack.
