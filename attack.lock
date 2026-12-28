@@ -5,5 +5,5 @@
 # `scripts/attack-check.py --version X.Y --bump`. attack_released is the date the
 # MAJOR shipped (vNN.0) — what MITRE announces and what README quotes.
 attack_domain=enterprise-attack
-attack_version=20.1
+attack_version=20.2
 attack_released=2026-10-13
