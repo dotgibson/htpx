@@ -22,13 +22,22 @@ ordinary, but it cannot make the host popular. Rare-stack HTTP destinations per 
 enrich with domain age and category, and the beacon surfaces as a stable user-agent
 talking to a young, uncategorized, low-population host — the thing shaping can't hide.
 
+AdaptixC2's stock artifacts are specific, so match them rather than a guessed string: the
+default `User-Agent` is `Mozilla/5.0 (Windows NT 6.2; rv:20.0) Gecko/20121202 Firefox/20.0`,
+the beacon id rides an `X-Beacon-Id` header, the default URI is a `POST` to `/uri.php`, and an
+unprofiled listener answers with `Server: AdaptixC2`. Any one of those is the build-era tell.
+
 ```spl
 index=proxy
-| eval default_ua=if(match(http_user_agent,"(?i)adaptix|AdaptixBeacon|^Mozilla/5\.0 \(Windows NT 10\.0; Trident"),1,0)
-| stats count dc(src_ip) as clients values(uri_path) as uris by dest, http_user_agent, default_ua
+| eval default_ua=if(match(http_user_agent,"(?i)^Mozilla/5\.0 \(Windows NT 6\.2; rv:20\.0\) Gecko/20121202 Firefox/20\.0$"),1,0)
+| eval default_artifact=if(default_ua=1
+      OR (http_method="POST" AND match(uri_path,"(?i)/uri\.php$"))
+      OR like(http_header,"%X-Beacon-Id%")
+      OR like(server,"%AdaptixC2%"),1,0)
+| stats count dc(src_ip) as clients values(uri_path) as uris by dest, http_user_agent, default_artifact
 | lookup domain_intel domain AS dest OUTPUT age_days, category
-| where default_ua=1 OR (clients<=2 AND (age_days<90 OR category="uncategorized"))
-| sort -default_ua, clients
+| where default_artifact=1 OR (clients<=2 AND (age_days<90 OR category="uncategorized"))
+| sort -default_artifact, clients
 ```
 
 Pair it with the inter-arrival analytic (https-beacon-jitter): cadence, default

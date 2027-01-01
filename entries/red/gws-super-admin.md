@@ -14,8 +14,8 @@ pair: gws-admin-audit
 After compromising an admin, promote your own account: flip a user to **super admin** (or
 assign a privileged admin role) via the Admin SDK. That is durable, full-tenant control —
 user/role management, security settings, every mailbox — surviving the victim admin's
-password reset. Making a user super admin writes an **admin** audit event
-(`GRANT_DELEGATED_ADMIN_PRIVILEGES`); a role assignment writes `ASSIGN_ROLE`. (Cloud IdP —
+password reset. The Admin SDK `makeAdmin` call writes an **admin** audit event `GRANT_ADMIN_PRIVILEGE`
+("Admin privileges granted to {USER_EMAIL}"); a role assignment writes `ASSIGN_ROLE`. (Cloud IdP —
 no slots.)
 
 ```sh
