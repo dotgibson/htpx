@@ -15,7 +15,8 @@ Invite an external workspace you control into a sensitive channel via **Slack Co
 the shared-channel invite is accepted, every message and file in that channel — past and
 future — is readable from your own org, a low-friction exfiltration path over a trusted SaaS
 feature that never touches an egress proxy. The invite writes a Slack audit event
-`action=shared_channel_invite_sent` (accept: `shared_channel_invite_accepted`). (SaaS control
+`action=external_shared_channel_invite_created` (accept:
+`external_shared_channel_invite_accepted`) in the Audit Logs API. (SaaS control
 plane — no slots.)
 
 ```sh

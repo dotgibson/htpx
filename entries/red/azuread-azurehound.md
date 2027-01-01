@@ -19,8 +19,10 @@ assignment over subscriptions, resource groups, VMs, Key Vaults, and automation 
 BloodHound graphs the shortest path from what you control to Global Admin or Owner on a
 subscription. It needs only a *member* token (read access to the directory is the default for
 any authenticated principal), which is why it is the first thing to run after any foothold:
-device-code phish, a leaked app secret, a stolen refresh token. `--collect` scopes the pull;
-the full run is a large, bursty volume of Graph calls from one principal in a short window —
+device-code phish, a leaked app secret, a stolen refresh token. A collection subcommand after
+`list` scopes the pull (`list az-ad` for the directory, `list az-rm` for the resource plane,
+`list apps` for app registrations); a bare `list` takes everything. The full run is a large,
+bursty volume of Graph calls from one principal in a short window —
 the shape, not any single call, is the signal. The paths it surfaces (a service principal with
 `RoleManagement.ReadWrite.Directory`, an owned app that can add its own credentials, an eligible
 PIM role) are the Azure attacks in this corpus. (Cloud — no on-host target, so no slots.)
