@@ -21,7 +21,11 @@ but nothing ships them anywhere retained. The ceiling, like CloudTrail's, is tha
 *itself* an Administrative activity-log event, so the act of going dark is the last thing the
 pipeline records about itself — which is exactly what the paired detection keys on. The quieter
 move is `write`, not `delete`: re-point an existing setting at a destination you control or drop
-log categories, so the setting still *looks* configured. (Cloud — no on-host target, so no slots.)
+log categories, so the setting still *looks* configured. That "last record" ceiling is
+conditional, not guaranteed: Activity Log delivery to a destination is asynchronous, so the
+tamper event can be cut off before it ships through the very export it kills. The reliable
+vantage is the native 90-day Activity Log ring (or a second, independent export), not the
+exported copy. (Cloud — no on-host target, so no slots.)
 
 ```sh
 # subscription activity-log export — delete, or re-point/gut with a write

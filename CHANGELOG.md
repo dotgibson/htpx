@@ -35,8 +35,11 @@ GitHub Release; `sync-fanout.yml` then opens the Offense sync PR.
 
 - **Corpus-review detection-fidelity fixes (#145).** `http-c2-default-profile`: the default-UA
   regex matched a `Trident`/`NT 10.0` string AdaptixC2 never sends — replaced with the real
-  stock artifacts (UA `…rv:20.0…Firefox/20.0`, `X-Beacon-Id` header, `POST /uri.php`,
-  `Server: AdaptixC2`), so the fast arm can fire on its paired red. `gws-admin-audit` /
+  stock artifacts (UA `…rv:20.0…Firefox/20.0`, `X-Beacon-Id` header, and the stock BeaconHTTP
+  URIs `POST /api/v1/status` · `/updates/check.php` · `/content.html`; `Server: AdaptixC2` is
+  the teamserver's 404 error-page header, not a beacon-listener answer), and the query now
+  normalizes a missing user-agent before aggregating, so the fast arm can fire on its paired
+  red. Verified against AdaptixC2 `ax_config.axs` / `profile.yaml` at `e99535c9`. `gws-admin-audit` /
   `gws-super-admin`: the super-admin `makeAdmin` grant emits `GRANT_ADMIN_PRIVILEGE`, which the
   query omitted — added. `azuread-azurehound`: AzureHound has no `--collect` flag; scoping is a
   subcommand after `list` (`list az-ad` / `list az-rm` / `list apps`). `slack-external-share` /
